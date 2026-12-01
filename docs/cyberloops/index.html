@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Notes and references for Cyber Loops, an artwork by Frati Lapo.">
+    <title>/docs/Cyber Loops · Barely Complex</title>
+    <link rel="icon" href="../../favicon.png" type="image/png">
+
+    <link rel="stylesheet" href="../../css/fonts.css?v=df73a5bf82">
+    <link rel="stylesheet" href="../../css/docs.css?v=7e19510bed">
+    <link rel="stylesheet" href="../../css/header.css?v=bb427dd09d">
+    <script src="../../js/site-header.js" defer></script>
+    <script src="../../js/docs-embeds.js?v=575821939b" defer></script>
+  </head>
+  <body class="docs-page">
+    <a class="skip-link" href="#article">Skip to notes</a>
+    <header class="header">
+      <a href="../../index.html" class="logo-link" aria-label="Barely Complex home">
+        <img src="../../logo.svg" class="logo" alt="" width="50" height="50">
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../../index.html#gallery">GALLERY</a>
+
+        <button id="about-button" type="button" aria-controls="about-overlay" aria-expanded="false">ABOUT</button>
+      </nav>
+      <div id="about-overlay" class="about-overlay">
+        <div class="overlay-content" role="dialog" aria-modal="true" aria-labelledby="about-title">
+          <button type="button" class="about-close" aria-label="Close about">Close</button>
+          <h2 id="about-title" class="about-title">About</h2>
+          <p style="margin-top: 1rem">
+            Seeker, pause. Complexity is an illusion; simplicity, the pulse of
+            creation. Here lies the threshold where art meets logic, where
+            silent codes summon endless forms. Within, shifting patterns whisper
+            truths of order and chaos, beauty and precision. Step through, and
+            glimpse the geometry that binds all things.
+          </p>
+          <hr>
+          <p style="color: gray; margin: 0px">
+            For questions:
+            <a style="text-decoration: none; color: gray" href="mailto:fratietal@gmail.com">fratietal@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="docs-main docs-layout">
+      <aside class="doc-sidebar">
+        <nav aria-label="Art piece documentation"><p class="rail-label">The pieces</p><div class="piece-links"><a href="../cyberloops/" aria-current="page">Cyber Loops</a><a href="../neuraljourney/">Neural Journey</a><a href="../pixelnet/">Pixel Nets</a><a href="../exquisitechaos/">Exquisite Chaos</a></div></nav>
+        <nav class="section-nav" aria-label="Article sections"><p class="rail-label">Contents</p><div class="section-links"><a href="#summary">Summary</a><a href="#historical-origins">Historical origins</a><a href="#fourier-knobs">Fourier knobs</a><a href="#sensing-with-mediapipe">Sensing with Mediapipe</a><a href="#50-shaders-of-orange">50 Shaders of orange</a><a href="#noisy-networks">Noisy networks</a><a href="#conclusion">Conclusion</a></div></nav>
+      </aside>
+      <div class="doc-document">
+      <header class="doc-header">
+        <h1 class="doc-title"><a class="doc-prefix" href="../">/docs/</a>Cyber Loops</h1>
+
+      </header>
+      <article id="article" class="doc-content" aria-label="Cyber Loops notes">
+<figure class="doc-cover"><a href="../../projects/cyberloops/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Cyber Loops"><img src="assets/cover.png" width="3440" height="2000" alt="Cyber Loops artwork" fetchpriority="high"></a></figure>
+<h2 id="summary">Summary</h2>
+<p>The piece allows the viewer and the machine to enter a visual dialog through the language of closed loop doodles. It captures the interactive spirit of cybernetic in a modern framework and combines beautiful ideas from math and generative coding with technologies, such as high performance computing and Artificial intelligence.</p>
+<p>  <a href="https://editor.p5js.org/lfrati/full/pHuZJuO6o" target="_blank" rel="noopener noreferrer">Live demo</a>  </p>
+<p><a href="https://slides.com/xennol/cyberloops/fullscreen" target="_blank" rel="noopener noreferrer">Creative AI Symposium @ Hula Slides</a> </p>
+<h2 id="historical-origins">Historical origins</h2>
+<div class="column-list text-figure"><div class="column"><p>In 1953 Gordon Pask, built the first “Musicolour” system, a sound-actuated interactive light show. Musicolour was designed to cooperate with human performers, rather than autonomously generate “aesthetically valuable output”.</p>
+<p>There was no fixed mappings between sounds and lights: these were developed through the interaction of the musicians with Musicolour. There is reciprocal feedback between Musicolour and the performers: “The machine is designed to entrain the performer and to couple him into the system”.</p>
+<p>The same concepts are present in this piece and presented in a more modern setting, generating shapes from positions, rather than light from sound.</p>
+</div>
+<div class="column"><figure><a href="assets/untitled.png"><img src="assets/untitled.png" width="864" height="1000" alt="Gordon Pask’s Musicolour apparatus" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<h2 id="fourier-knobs">Fourier knobs</h2>
+<p>Not everyone is born with incredible drawing skills but everyone at one point or another has let their mind wander while doodling on a piece of paper. How can we allow a person and a machine to interact in this simple yet fun creative effort?</p>
+<p>Can we find a generative mechanism to explore the vast space of doodles? An unexpected ally can be found in the <strong>Inverse Fourier Transform</strong>. This beautiful mathematical procedure and a pillar of modern engineering, allows us to turn a signal that varies in frequency into into one that varies in space.</p>
+<div class="column-list text-figure"><div class="column"><p>Starting with a series of frequencies we can synthesize a 2D shape out of it. All we have to do is to generate a series of random circles spinning at different speeds and connect them to form an intricate spirograph. We can see an example of this procedure in the following sketch.</p>
+</div>
+<div class="column"><figure><a href="assets/untitled-1.png"><img src="assets/untitled-1.png" width="926" height="701" alt="Fourier knobs — illustration from Cyber Loops" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<figure class="interactive-example">
+<div class="embed-viewport" data-p5="https://editor.p5js.org/Lapo/full/fyYLRLmsu" data-title="the Fourier sketch" data-width="800" data-height="600" style="aspect-ratio: 800 / 600"></div>
+<figcaption><a href="https://editor.p5js.org/Lapo/full/fyYLRLmsu" target="_blank" rel="noopener noreferrer">Open on p5.js</a></figcaption>
+</figure>
+<p>If speeds are chosen such that each circle completes a full turn at the same time, the arm is going to be in the same position it started from, thus closing our little doodle.</p>
+<p>Each of the N circles is described by a speed, size and direction of rotation (3 numbers) which means that each doodle is described by 3N numbers which we can sample at random from any desired distribution.</p>
+<p>While it can be fun to just relax and follow the tireless work of this little doodle maker, wouldn’t it be even more fun to take part in this exploration?</p>
+<p>Let’s add some controls to this little machine.</p>
+<h2 id="sensing-with-mediapipe">Sensing with Mediapipe</h2>
+<p>How can we naturally and effectively interact with this machine? Our hands have several joints (large space of possible configurations) and are quite skilled (usually) at fine and precise movements.</p>
+<div class="column-list text-figure logos-layout"><div class="column"><p>Luckily, nowadays AI is well within the reach of everyone. For our project we can use Google’s ML solution <a href="https://google.github.io/mediapipe/" target="_blank" rel="noopener noreferrer">Mediapipe</a> to access computer vision from our browser. This allows us to leverage the interactive nature of the browser through creative coding libraries such as the awesome <a href="https://p5js.org/" target="_blank" rel="noopener noreferrer">p5.js</a> .</p>
+<p>To allow the viewer to interact with the sketch we use Mediapipe’s Hand detection model</p>
+</div>
+<div class="column logos-column"><figure class="mediapipe-logo"><a href="assets/untitled-2.png"><img src="assets/untitled-2.png" width="880" height="206" alt="MediaPipe logo" loading="lazy" decoding="async"></a></figure>
+<figure class="p5-logo"><a href="assets/untitled-3.png"><img src="assets/untitled-3.png" width="438" height="220" alt="p5.js logo" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="column-list image-pair"><div class="column"><figure><a href="assets/untitled-4.png"><img src="assets/untitled-4.png" width="568" height="514" alt="The 21 hand landmarks tracked by MediaPipe" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="column"><figure><a href="assets/untitled-5.png"><img src="assets/untitled-5.png" width="962" height="1088" alt="Hand tracking controlling the Cyber Loops drawing" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<p>When interacting with an computer, for the experience to be enjoyable the software has to be fluid and responsive. Modern computer vision can have considerable computation requirements, that when ported to the browser can make detections laggy and drop frames. Mediapipe’s solution <a href="https://developers.googleblog.com/2020/01/mediapipe-on-web.html" target="_blank" rel="noopener noreferrer">takes advantage of modern web technologies</a> such as <a href="https://webassembly.org/" target="_blank" rel="noopener noreferrer">WebAssembly</a> to bring the power of fast programming languages like C++ to everyone’s browser.</p>
+<h2 id="50-shaders-of-orange">50 Shaders of orange</h2>
+<p>To add extra visual flare and more depth to the sketch we use another pillar of modern graphics: <a href="https://en.wikipedia.org/wiki/Shader" target="_blank" rel="noopener noreferrer">Shaders</a>. </p>
+<p>While p5 provides a plethora of shapes and colors to work with we would like to implement smooth gradients and lighting for a collections of particles, ejected by the little disc moving along our doodle.</p>
+<p>This is the bread and butter of fragment (~ pixel) shaders. Fragment shaders allow us to run a simple program for each pixel in out sketch and generate a color based on the current state of out sketch, for example the distance from drifting sparks.</p>
+<figure><a href="assets/untitled-6.png"><img src="assets/untitled-6.png" width="1876" height="1392" alt="50 Shaders of orange — illustration from Cyber Loops" loading="lazy" decoding="async"></a></figure>
+<p>While this per-pixel coloring would requires us to iterate sequentially over million of pixels, shaders get executed on the GPU where thousands of processing units perform this operation in parallel in a matter of milliseconds. </p>
+<p>This same GPU-accelerated mechanism is what allows the computer vision part to detect our hands quickly and reliably, so the whole sparks shader is both a fun shading and a visual tribute to the power of high performance computing.</p>
+<h2 id="noisy-networks">Noisy networks</h2>
+<p>While the cyber loops provide the main attraction in the sketch, there is much remaining space that can be filled with some more interesting animation. To once more give a visual representation of the otherwise-hidden-behind-the-scenes neural networks that power this sketch, we can use <a href="https://en.wikipedia.org/wiki/Worley_noise" target="_blank" rel="noopener noreferrer">Worley Noise</a> to create a fun, moving and efficient simulation of a graph.</p>
+<p>This algorithm partitions space into a regular grid and uses a deterministic function to assign coordinates to a point to each tile in the grid. Each tile can be filled with a gradient based on that tile’s point current position and neighboring tiles’ points.</p>
+<figure class="interactive-example">
+<div class="embed-viewport" data-shader="examples/worley.frag" data-title="Animated Worley noise distance field" data-width="800" data-height="450" style="aspect-ratio: 800 / 450"></div>
+<figcaption><a href="https://www.shadertoy.com/view/ddfGDr" target="_blank" rel="noopener noreferrer">Shader source on Shadertoy</a></figcaption>
+</figure>
+<div class="column-list text-figure"><div class="column"><p>In our case instead of using a grayscale palette we connect the points to form a geometric network, where edge connections fade in and out as points gets closer or farther apart.</p>
+<p>The position of each point never leaves the tile it is generated from but overall the feeling is that of a moving network emerging from points traveling through space. This allows us to animate a fun background while being efficient to compute and therefore not getting in the way of the computer vision bits.</p>
+</div>
+<div class="column"><figure><a href="assets/untitled-8.png"><img src="assets/untitled-8.png" width="1034" height="970" alt="Noisy networks — illustration from Cyber Loops" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<h2 id="conclusion">Conclusion</h2>
+<p>This piece combine fun interactive elements with several tributes to math, science and AI.</p>
+<p>In particular:</p>
+<ul><li>Cybernetics and Fourier transforms through the interactive loop</li></ul>
+<ul><li>AI and modern technologies through Mediapipe, p5 and web assembly</li></ul>
+<ul><li>High performance computing through shaders.</li></ul>
+<ul><li>Generative coding and networks through Worley Noise.</li></ul>
+<p>I hope you’ll have as much fun playing with it as I had coding it.</p>
+      </article>
+      </div>
+    </main>
+    <footer class="docs-footer"><p>Frati Lapo / Barely Complex</p><a href="../../index.html#gallery">GALLERY</a></footer>
+  </body>
+</html>

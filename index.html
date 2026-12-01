@@ -5,22 +5,27 @@
     <link rel="icon" href="favicon.png" type="image/png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Endless Forms</title>
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/header.css" />
+
+    <link rel="stylesheet" href="css/fonts.css?v=df73a5bf82">
+    <link rel="stylesheet" href="css/styles.css?v=a947349e51" />
+    <link rel="stylesheet" href="css/header.css?v=bb427dd09d" />
     <link rel="stylesheet" href="css/chevron.css" />
+    <script src="js/site-header.js" defer></script>
   </head>
   <body>
     <header class="header">
-      <a href="#" class="logo-link">
-        <img src="logo.svg" type="image/svg+xml" class="logo" />
+      <a href="index.html" class="logo-link" aria-label="Barely Complex home">
+        <img src="logo.svg" class="logo" alt="" width="50" height="50">
       </a>
-      <nav class="nav-links">
-        <a href="#gallery">GALLERY</a>
-        <div id="about-button" style="cursor: pointer">ABOUT</div>
-      </nav>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#gallery">GALLERY</a>
 
+        <button id="about-button" type="button" aria-controls="about-overlay" aria-expanded="false">ABOUT</button>
+      </nav>
       <div id="about-overlay" class="about-overlay">
-        <div class="overlay-content">
+        <div class="overlay-content" role="dialog" aria-modal="true" aria-labelledby="about-title">
+          <button type="button" class="about-close" aria-label="Close about">Close</button>
+          <h2 id="about-title" class="about-title">About</h2>
           <p style="margin-top: 1rem">
             Seeker, pause. Complexity is an illusion; simplicity, the pulse of
             creation. Here lies the threshold where art meets logic, where
@@ -28,15 +33,10 @@
             truths of order and chaos, beauty and precision. Step through, and
             glimpse the geometry that binds all things.
           </p>
-          <hr style="color: darkgray" />
+          <hr>
           <p style="color: gray; margin: 0px">
             For questions:
-            <a
-              style="text-decoration: none; color: gray"
-              href="mailto:fratietal@gmail.com"
-              target="_blank"
-              >fratietal@gmail.com</a
-            >
+            <a style="text-decoration: none; color: gray" href="mailto:fratietal@gmail.com">fratietal@gmail.com</a>
           </p>
         </div>
       </div>
@@ -73,12 +73,7 @@
           </a>
           <div class="piece-info">
             <div class="piece-title">% Cyber Loops</div>
-            <a
-              href="https://simplesystems.notion.site/cyberloops"
-              class="piece-action"
-              target="_blank"
-              >/docs</a
-            >
+            <a href="docs/cyberloops/" class="piece-action">/docs</a>
           </div>
         </div>
 
@@ -89,12 +84,7 @@
           </a>
           <div class="piece-info">
             <div class="piece-title">$ Neural Journey</div>
-            <a
-              href="https://simplesystems.notion.site/neuraljourney"
-              class="piece-action"
-              target="_blank"
-              >/docs</a
-            >
+            <a href="docs/neuraljourney/" class="piece-action">/docs</a>
           </div>
         </div>
 
@@ -105,14 +95,31 @@
           </a>
           <div class="piece-info">
             <div class="piece-title">~ Pixel Nets</div>
-            <a
-              href="https://simplesystems.notion.site/pixelnet"
-              class="piece-action"
-              target="_blank"
-              >/docs</a
-            >
+            <a href="docs/pixelnet/" class="piece-action">/docs</a>
           </div>
         </div>
+        <!-- Exquisite Chaos -->
+        <div class="piece rect">
+          <a
+            href="projects/exquisitechaos/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="thumbnails/exquisitechaos.png"
+              alt="Exquisite Chaos — white chaotic attractors on black"
+              width="1024"
+              height="512"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <div class="piece-info">
+            <div class="piece-title">&infin; Exquisite Chaos</div>
+            <a href="docs/exquisitechaos/" class="piece-action">/docs</a>
+          </div>
+        </div>
+
       </div>
     </section>
     <footer class="footer">
@@ -122,24 +129,8 @@
       document.addEventListener("scroll", () => {
         const scrollIndicator = document.querySelector(".scroll-indicator");
         const maxOpacityScroll = 0.3 * window.innerHeight;
-        const scrollY = window.scrollY;
-        const opacity = Math.max(0, 1 - scrollY / maxOpacityScroll);
+        const opacity = Math.max(0, 1 - window.scrollY / maxOpacityScroll);
         scrollIndicator.style.opacity = opacity;
-      });
-      document.addEventListener("DOMContentLoaded", () => {
-        const aboutButton = document.getElementById("about-button");
-        const aboutOverlay = document.getElementById("about-overlay");
-
-        aboutButton.addEventListener("click", () => {
-          aboutOverlay.classList.add("visible");
-        });
-
-        // Optional: Close overlay if clicked outside content
-        aboutOverlay.addEventListener("click", (e) => {
-          if (e.target === aboutOverlay) {
-            aboutOverlay.classList.remove("visible");
-          }
-        });
       });
     </script>
   </body>
